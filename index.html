@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        canvas {
+            width: min(95vw, 95vh);
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+<canvas id="heart" width="600" height="600"></canvas>
+
+<script>
+    const canvas = document.getElementById("heart");
+    const ctx = canvas.getContext("2d");
+
+    ctx.translate(300, 270);
+    ctx.strokeStyle = "red";
+    ctx.lineWidth = 3;
+    ctx.shadowColor = "red";
+    ctx.shadowBlur = 7;
+
+    let i = 1;
+    let j = 0;
+
+    function draw() {
+        let t = 2 * Math.PI * j / 200;
+
+        let x = 16 * Math.pow(Math.sin(t), 3);
+
+        let y = 13 * Math.cos(t)
+              - 5 * Math.cos(2*t)
+              - 2 * Math.cos(3*t)
+              - Math.cos(4*t);
+
+        if (j === 0) {
+            ctx.beginPath();
+            ctx.moveTo(x*i, -y*i);
+        } else {
+            ctx.lineTo(x*i, -y*i);
+            ctx.stroke();
+        }
+
+        j++;
+
+        if (j > 200) {
+            j = 0;
+            i++;
+        }
+
+        if (i <= 15) {
+            setTimeout(draw, 3);
+        }
+    }
+
+    draw();
+</script>
+
+</body>
+</html>
